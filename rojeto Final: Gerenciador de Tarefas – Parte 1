@@ -1,0 +1,105 @@
+using System;
+using System.Collections.Generic;
+
+class GerenciadorDeTarefas
+{
+    static void Main()
+    {
+        List<string> tarefas = new List<string>();
+        bool continuar = true;
+
+        while (continuar)
+
+        {
+            Console.WriteLine("[MENU DE TAREFAS]");
+            Console.WriteLine($"Tarefas cadastradas: {tarefas.Count}"); //o "{tarefas.Count} vai exbir a quantidade de itens na variavel "Tarefas"
+            Console.WriteLine("1. Adicionar tarefa");
+            Console.WriteLine("2. Listar tarefas");
+            Console.WriteLine("3. Remover tarefa");
+            Console.WriteLine("4. Sair");
+            Console.Write("Escolha uma opção: ");
+            string opcao = Console.ReadLine();
+
+            switch (opcao) //ele direciona para o case(opção) que o usuario quer
+            {
+                case "1":
+                    Console.Write("Digite o nome da tarefa: ");
+                    string novaTarefa = Console.ReadLine();
+
+                    if (string.IsNullOrWhiteSpace(novaTarefa))//Verifica se o usuário deixou o campo vazio ou só digitou espaços
+                    {
+                        Console.WriteLine("Tarefa não existe,Pressione Enter para prosseguir."); //caso o usuario digita algum numero > 4
+                    }
+                    else if (tarefas.Contains(novaTarefa))
+                    {
+                        Console.WriteLine("Tarefa já existe. Pressione Enter para continuar."); //ao criar uma tarefa nova, ele nao vai deixar criar uma que ja esta criada na variavel "Tarefas"
+                    }
+                    else
+                    {
+                        tarefas.Add(novaTarefa);
+                        Console.WriteLine("Tarefa adicionada com sucesso! Pressione Enter para continuar.");
+                    }
+                    Console.ReadLine();
+                    break; //ele encerra a atividade do switch
+
+                case "2":
+                    Console.WriteLine("[LISTA DE TAREFAS]");
+                    if (tarefas.Count == 0)//ele retorna a quantidade de itens dentro da lista "Tarefas", "== 0" verifica se o numero é igual a zero, caso nao tem nada, ele vai pedir para cadastrar, caso ja tem algo, continua pro Else aonde mostra os itens listados.
+                    {
+                        Console.WriteLine("Nenhuma tarefa cadastrada.");
+                    }
+                    else
+                    {
+                        for (int i = 0; i < tarefas.Count; i++)
+                        {
+                            Console.WriteLine($"{i + 1}. {tarefas[i]}"); //vai listar as tarefas que ja tem
+                        }
+                    }
+                    Console.WriteLine("Pressione Enter para continuar.");
+                    Console.ReadLine();
+                    break;
+
+                case "3":
+                    if (tarefas.Count == 0)
+                    {
+                        Console.WriteLine("Nenhuma tarefa para remover. Pressione Enter para continuar.");
+                        Console.ReadLine();
+                        break;
+                    }
+
+                    Console.WriteLine("[Remover Tarefa]");
+                    for (int i = 0; i < tarefas.Count; i++)//com o "For" vai pra lista de "Tarefas"
+                    {
+                        Console.WriteLine($"{i + 1}. {tarefas[i]}");
+                    }
+
+                    Console.Write("Digite o número da tarefa que deseja remover: ");
+                    string entrada = Console.ReadLine();
+                    int TarefaExcluida;
+
+                    if (!int.TryParse(entrada, out TarefaExcluida) || TarefaExcluida < 1 || TarefaExcluida > tarefas.Count)//parte aonde vai confirmar se a entrada que o usuario digitou esta correta, se realmente existe aquela tarefa na lista pra excluir, caso exista, vai pro "Else"
+                    {
+                        Console.WriteLine("Número inválido. Pressione Enter para continuar.");
+                    }
+                    else
+                    {
+                        string tarefaRemovida = tarefas[TarefaExcluida - 1];
+                        tarefas.RemoveAt(TarefaExcluida - 1);// depois de confirmar vai excluir a tarefa
+                        Console.WriteLine($"Tarefa \"{tarefaRemovida}\" Item Removido, Presseione Enter para continuar");
+                    }
+                    Console.ReadLine();
+                    break;
+
+                case "4":
+                    Console.WriteLine("Encerrando o programa.");
+                    continuar = false;
+                    break;
+
+                default:
+                    Console.WriteLine("Opção inválida Pressione Enter para continuar.");
+                    Console.ReadLine();
+                    break;
+            }
+        }
+    }
+}
